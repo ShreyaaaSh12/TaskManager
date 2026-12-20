@@ -7,6 +7,12 @@ import createJWT from "../utils/index.js";
 const loginUser = asyncHandler(async (req, res) => {
   const { email, password } = req.body;
 
+  if (!email || !password) {
+    return res
+      .status(400)
+      .json({ status: false, message: "Email and password are required." });
+  }
+
   const user = await User.findOne({ email });
 
   if (!user) {
@@ -41,6 +47,13 @@ const loginUser = asyncHandler(async (req, res) => {
 const registerUser = asyncHandler(async (req, res) => {
   const { name, email, password, isAdmin, role, title } = req.body;
 
+  if (!name || !email || !password || !role || !title) {
+    return res.status(400).json({
+      status: false,
+      message: "Name, email, password, role, and title are required.",
+    });
+  }
+
   const userExists = await User.findOne({ email });
 
   if (userExists) {
@@ -73,8 +86,11 @@ const registerUser = asyncHandler(async (req, res) => {
 
 // POST -  Logout user / clear cookie
 const logoutUser = (req, res) => {
+  const isProd = process.env.NODE_ENV === "production";
   res.cookie("token", "", {
     httpOnly: true,
+    secure: isProd,
+    sameSite: isProd ? "none" : "lax",
     expires: new Date(0),
   });
   res.status(200).json({ message: "Logged out successfully" });
@@ -114,7 +130,7 @@ const getTeamList = asyncHandler(async (req, res) => {
 
   const user = await User.find(query).select("name title role email isActive");
 
-  res.status(201).json(user);
+  res.status(200).json(user);
 });
 
 // @GET  - get user notifications
@@ -134,6 +150,7 @@ const getNotificationsList = asyncHandler(async (req, res) => {
 // @GET  - get user task status
 const getUserTaskStatus = asyncHandler(async (req, res) => {
   const tasks = await User.find()
+    .select("-password")
     .populate("tasks", "title stage")
     .sort({ _id: -1 });
 
@@ -162,6 +179,7 @@ const markNotificationRead = asyncHandler(async (req, res) => {
     res.status(201).json({ status: true, message: "Done" });
   } catch (error) {
     console.log(error);
+    return res.status(500).json({ status: false, message: error.message });
   }
 });
 
@@ -226,12 +244,10 @@ const activateUserProfile = asyncHandler(async (req, res) => {
 const changeUserPassword = asyncHandler(async (req, res) => {
   const { userId } = req.user;
 
-  // Remove this condition
-  if (userId === "65ff94c7bb2de638d0c73f63") {
-    return res.status(404).json({
-      status: false,
-      message: "This is a test user. You can not chnage password. Thank you!!!",
-    });
+  if (!req.body.password) {
+    return res
+      .status(400)
+      .json({ status: false, message: "New password is required." });
   }
 
   const user = await User.findById(userId);
@@ -243,9 +259,9 @@ const changeUserPassword = asyncHandler(async (req, res) => {
 
     user.password = undefined;
 
-    res.status(201).json({
+    res.status(200).json({
       status: true,
-      message: `Password chnaged successfully.`,
+      message: "Password changed successfully.",
     });
   } else {
     res.status(404).json({ status: false, message: "User not found" });
@@ -256,7 +272,11 @@ const changeUserPassword = asyncHandler(async (req, res) => {
 const deleteUserProfile = asyncHandler(async (req, res) => {
   const { id } = req.params;
 
-  await User.findByIdAndDelete(id);
+  const deleted = await User.findByIdAndDelete(id);
+
+  if (!deleted) {
+    return res.status(404).json({ status: false, message: "User not found" });
+  }
 
   res.status(200).json({ status: true, message: "User deleted successfully" });
 });

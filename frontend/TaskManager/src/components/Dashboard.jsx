@@ -3,14 +3,14 @@ import moment from "moment";
 import React, { useEffect } from "react";
 import { FaNewspaper } from "react-icons/fa";
 import { FaArrowsToDot } from "react-icons/fa6";
-import { LuClipboardEdit } from "react-icons/lu";
+import { LuClipboardPen } from "react-icons/lu";
 import {
   MdAdminPanelSettings,
   MdKeyboardArrowDown,
   MdKeyboardArrowUp,
   MdKeyboardDoubleArrowUp,
 } from "react-icons/md";
-import { Chart, Loading, UserInfo } from "../components";
+import { Chart, Loading, UserInfo } from "./index";
 import { useGetDasboardStatsQuery } from "../redux/slices/api/taskApiSlice";
 import { BGS, PRIOTITYSTYELS, TASK_TYPE, getInitials } from "../utils";
 import { useSelector } from "react-redux";
@@ -43,12 +43,19 @@ const Dashboard = () => {
     window.scrollTo({ top: 0, left: 0, behavior: "smooth" });
   }, []);
 
-  const totals = data?.tasks || [];
+  const totals = data?.tasks || {};
 
   if (isLoading)
     return (
       <div className='py-10'>
         <Loading />
+      </div>
+    );
+
+  if (error)
+    return (
+      <div className='py-10 text-center text-red-600'>
+        {error?.data?.message || "Failed to load dashboard statistics."}
       </div>
     );
 
@@ -71,15 +78,15 @@ const Dashboard = () => {
       _id: "3",
       label: "TASK IN PROGRESS ",
       total: totals["in progress"] || 0,
-      icon: <LuClipboardEdit />,
+      icon: <LuClipboardPen />,
       bg: "bg-[#f59e0b]",
     },
     {
       _id: "4",
       label: "TODOS",
-      total: totals["todo"],
+      total: totals["todo"] || 0,
       icon: <FaArrowsToDot />,
-      bg: "bg-[#be185d]" || 0,
+      bg: "bg-[#be185d]",
     },
   ];
 
@@ -205,7 +212,7 @@ const TaskTable = ({ tasks }) => {
 
       <td className='py-2'>
         <div className='flex'>
-          {task?.team.map((m, index) => (
+          {task?.team?.map((m, index) => (
             <div
               key={index}
               className={clsx(
@@ -238,7 +245,7 @@ const TaskTable = ({ tasks }) => {
         <table className='w-full '>
           <TableHeader />
           <tbody className=''>
-            {tasks.map((task, id) => (
+            {tasks?.map((task, id) => (
               <TableRow key={task?._id + id} task={task} />
             ))}
           </tbody>

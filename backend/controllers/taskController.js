@@ -9,16 +9,27 @@ const createTask = asyncHandler(async (req, res) => {
     const { title, team, stage, date, priority, assets, links, description } =
       req.body;
 
+    if (!title) {
+      return res
+        .status(400)
+        .json({ status: false, message: "Task title is required." });
+    }
+
+    const teamList = Array.isArray(team) ? team : team ? [team] : [];
+    const normalizedStage = (stage || "todo").toLowerCase();
+    const normalizedPriority = (priority || "normal").toLowerCase();
+    const taskDate = date || new Date();
+
     //alert users of the task
     let text = "New task has been assigned to you";
-    if (team?.length > 1) {
-      text = text + ` and ${team?.length - 1} others.`;
+    if (teamList.length > 1) {
+      text = text + ` and ${teamList.length - 1} others.`;
     }
 
     text =
       text +
-      ` The task priority is set a ${priority} priority, so check and act accordingly. The task date is ${new Date(
-        date
+      ` The task priority is set a ${normalizedPriority} priority, so check and act accordingly. The task date is ${new Date(
+        taskDate
       ).toDateString()}. Thank you!!!`;
 
     const activity = {
@@ -26,39 +37,40 @@ const createTask = asyncHandler(async (req, res) => {
       activity: text,
       by: userId,
     };
-    let newLinks = null;
 
-    if (links) {
-      newLinks = links?.split(",");
-    }
+    const newLinks = Array.isArray(links)
+      ? links.filter(Boolean)
+      : typeof links === "string" && links.trim()
+      ? links.split(",").map((l) => l.trim()).filter(Boolean)
+      : [];
 
     const task = await Task.create({
       title,
-      team,
-      stage: stage.toLowerCase(),
-      date,
-      priority: priority.toLowerCase(),
-      assets,
-      activities: activity,
-      links: newLinks || [],
+      team: teamList,
+      stage: normalizedStage,
+      date: taskDate,
+      priority: normalizedPriority,
+      assets: Array.isArray(assets) ? assets : [],
+      activities: [activity],
+      links: newLinks,
       description,
     });
 
-    await Notice.create({
-      team,
-      text,
-      task: task._id,
-    });
+    if (teamList.length > 0) {
+      await Notice.create({
+        team: teamList,
+        text,
+        task: task._id,
+      });
 
-    const users = await User.find({
-      _id: team,
-    });
+      const users = await User.find({
+        _id: { $in: teamList },
+      });
 
-    if (users) {
       for (let i = 0; i < users.length; i++) {
-        const user = users[i];
-
-        await User.findByIdAndUpdate(user._id, { $push: { tasks: task._id } });
+        await User.findByIdAndUpdate(users[i]._id, {
+          $push: { tasks: task._id },
+        });
       }
     }
 
@@ -78,10 +90,14 @@ const duplicateTask = asyncHandler(async (req, res) => {
 
     const task = await Task.findById(id);
 
+    if (!task) {
+      return res.status(404).json({ status: false, message: "Task not found." });
+    }
+
     //alert users of the task
     let text = "New task has been assigned to you";
-    if (team.team?.length > 1) {
-      text = text + ` and ${task.team?.length - 1} others.`;
+    if (task.team?.length > 1) {
+      text = text + ` and ${task.team.length - 1} others.`;
     }
 
     text =
@@ -99,26 +115,25 @@ const duplicateTask = asyncHandler(async (req, res) => {
     };
 
     const newTask = await Task.create({
-      ...task,
       title: "Duplicate - " + task.title,
+      date: task.date,
+      team: task.team,
+      subTasks: task.subTasks,
+      assets: task.assets,
+      links: task.links,
+      priority: task.priority,
+      stage: task.stage,
+      activities: [activity],
+      description: task.description,
     });
 
-    newTask.team = task.team;
-    newTask.subTasks = task.subTasks;
-    newTask.assets = task.assets;
-    newTask.links = task.links;
-    newTask.priority = task.priority;
-    newTask.stage = task.stage;
-    newTask.activities = activity;
-    newTask.description = task.description;
-
-    await newTask.save();
-
-    await Notice.create({
-      team: newTask.team,
-      text,
-      task: newTask._id,
-    });
+    if (newTask.team?.length > 0) {
+      await Notice.create({
+        team: newTask.team,
+        text,
+        task: newTask._id,
+      });
+    }
 
     res
       .status(200)
@@ -136,18 +151,22 @@ const updateTask = asyncHandler(async (req, res) => {
   try {
     const task = await Task.findById(id);
 
-    let newLinks = [];
-
-    if (links) {
-      newLinks = links.split(",");
+    if (!task) {
+      return res.status(404).json({ status: false, message: "Task not found." });
     }
+
+    const newLinks = Array.isArray(links)
+      ? links.filter(Boolean)
+      : typeof links === "string" && links.trim()
+      ? links.split(",").map((l) => l.trim()).filter(Boolean)
+      : [];
 
     task.title = title;
     task.date = date;
-    task.priority = priority.toLowerCase();
-    task.assets = assets;
-    task.stage = stage.toLowerCase();
-    task.team = team;
+    task.priority = priority ? priority.toLowerCase() : task.priority;
+    task.assets = assets ?? task.assets;
+    task.stage = stage ? stage.toLowerCase() : task.stage;
+    task.team = team ?? task.team;
     task.links = newLinks;
     task.description = description;
 
@@ -155,7 +174,7 @@ const updateTask = asyncHandler(async (req, res) => {
 
     res
       .status(200)
-      .json({ status: true, message: "Task duplicated successfully." });
+      .json({ status: true, message: "Task updated successfully." });
   } catch (error) {
     return res.status(400).json({ status: false, message: error.message });
   }
@@ -167,6 +186,10 @@ const updateTaskStage = asyncHandler(async (req, res) => {
     const { stage } = req.body;
 
     const task = await Task.findById(id);
+
+    if (!task) {
+      return res.status(404).json({ status: false, message: "Task not found." });
+    }
 
     task.stage = stage.toLowerCase();
 
@@ -223,6 +246,10 @@ const createSubTask = asyncHandler(async (req, res) => {
 
     const task = await Task.findById(id);
 
+    if (!task) {
+      return res.status(404).json({ status: false, message: "Task not found." });
+    }
+
     task.subTasks.push(newSubTask);
 
     await task.save();
@@ -239,7 +266,7 @@ const getTasks = asyncHandler(async (req, res) => {
   const { userId, isAdmin } = req.user;
   const { stage, isTrashed, search } = req.query;
 
-  let query = { isTrashed: isTrashed ? true : false };
+  let query = { isTrashed: isTrashed === "true" };
 
   if (!isAdmin) {
     query.team = { $all: [userId] };
@@ -286,8 +313,11 @@ const getTask = asyncHandler(async (req, res) => {
       .populate({
         path: "activities.by",
         select: "name",
-      })
-      .sort({ _id: -1 });
+      });
+
+    if (!task) {
+      return res.status(404).json({ status: false, message: "Task not found." });
+    }
 
     res.status(200).json({
       status: true,
@@ -295,7 +325,9 @@ const getTask = asyncHandler(async (req, res) => {
     });
   } catch (error) {
     console.log(error);
-    throw new Error("Failed to fetch task", error);
+    return res
+      .status(400)
+      .json({ status: false, message: error.message || "Failed to fetch task" });
   }
 });
 
@@ -306,6 +338,10 @@ const postTaskActivity = asyncHandler(async (req, res) => {
 
   try {
     const task = await Task.findById(id);
+
+    if (!task) {
+      return res.status(404).json({ status: false, message: "Task not found." });
+    }
 
     const data = {
       type,
@@ -329,6 +365,10 @@ const trashTask = asyncHandler(async (req, res) => {
 
   try {
     const task = await Task.findById(id);
+
+    if (!task) {
+      return res.status(404).json({ status: false, message: "Task not found." });
+    }
 
     task.isTrashed = true;
 
@@ -355,14 +395,24 @@ const deleteRestoreTask = asyncHandler(async (req, res) => {
     } else if (actionType === "restore") {
       const resp = await Task.findById(id);
 
+      if (!resp) {
+        return res
+          .status(404)
+          .json({ status: false, message: "Task not found." });
+      }
+
       resp.isTrashed = false;
 
-      resp.save();
+      await resp.save();
     } else if (actionType === "restoreAll") {
       await Task.updateMany(
         { isTrashed: true },
         { $set: { isTrashed: false } }
       );
+    } else {
+      return res
+        .status(400)
+        .json({ status: false, message: "Invalid actionType." });
     }
 
     res.status(200).json({
@@ -398,10 +448,12 @@ const dashboardStatistics = asyncHandler(async (req, res) => {
           })
           .sort({ _id: -1 });
 
-    const users = await User.find({ isActive: true })
-      .select("name title role isActive createdAt")
-      .limit(10)
-      .sort({ _id: -1 });
+    const users = isAdmin
+      ? await User.find({ isActive: true })
+          .select("name title role isActive createdAt")
+          .limit(10)
+          .sort({ _id: -1 })
+      : [];
 
     // Group tasks by stage and calculate counts
     const groupedTasks = allTasks?.reduce((result, task) => {

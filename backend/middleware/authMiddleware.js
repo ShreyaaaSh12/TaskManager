@@ -3,7 +3,7 @@ import jwt from "jsonwebtoken";
 import User from "../models/userModel.js";
 
 const protectRoute = asyncHandler(async (req, res, next) => {
-  let token = req.cookies.token;
+  let token = req.cookies?.token;
 
   if (token) {
     try {
@@ -12,6 +12,12 @@ const protectRoute = asyncHandler(async (req, res, next) => {
       const resp = await User.findById(decodedToken.userId).select(
         "isAdmin email"
       );
+
+      if (!resp) {
+        return res
+          .status(401)
+          .json({ status: false, message: "Not authorized. Try login again." });
+      }
 
       req.user = {
         email: resp.email,

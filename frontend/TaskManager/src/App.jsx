@@ -5,15 +5,13 @@ import { useDispatch, useSelector } from "react-redux";
 import { Navigate, Outlet, Route, Routes, useLocation } from "react-router-dom";
 import { Toaster } from "sonner";
 import { Navbar, Sidebar } from "./components";
-import {
-  Dashboard,
-  Login,
-  TaskDetail,
-  Tasks,
-  Trash,
-  Users,
-  StatusPage,
-} from "./components";
+import Dashboard from "./components/Dashboard";
+import Login from "./components/Login";
+import StatusPage from "./components/Status";
+import TaskDetail from "./components/TaskDetails";
+import Tasks from "./components/Tasks";
+import Trash from "./components/Trash";
+import Users from "./components/Users";
 import { setOpenSidebar } from "./redux/slices/authSlice";
 
 function Layout() {
@@ -98,7 +96,7 @@ const App = () => {
       <div className='w-full min-h-screen bg-[#f3f4f6] dark:bg-[#0d0d0df4]'>
         <Routes>
           <Route element={<Layout />}>
-            <Route index psth='/' element={<Navigate to='/dashboard' />} />
+            <Route index path='/' element={<Navigate to='/dashboard' />} />
             <Route path='/dashboard' element={<Dashboard />} />
             <Route path='/tasks' element={<Tasks />} />
             <Route path='/completed/:status?' element={<Tasks />} />

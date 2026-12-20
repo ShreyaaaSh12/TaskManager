@@ -24,7 +24,7 @@ const ChangePassword = ({ open, setOpen }) => {
     }
     try {
       const res = await changeUserPassword(data).unwrap();
-      toast.success("New User added successfully");
+      toast.success(res?.message || "Password changed successfully.");
 
       setTimeout(() => {
         setOpen(false);
