@@ -240,9 +240,9 @@ It identified an incorrectly wired click handler in `TaskTitle.jsx` and the miss
 
 I reviewed the suggested changes and the admin-only visibility requirement.
 
-![Code0 Add Task Review](docs/code02.png)
+![Code0 Add Task Review](docs/Code02.png)
 
-![Code0 Add Task Review - Continued](docs/code02.1.png)
+![Code0 Add Task Review - Continued](docs/Code02.1.png)
 
 ### Activity 3: Registration Security Review
 
@@ -250,7 +250,7 @@ Used Code0 to review the user registration flow and identify the risk of accepti
 
 I independently inspected `registerUser` and updated it so the client cannot assign administrator privileges. The first registered user is assigned administrator privileges; subsequent registrations are regular users.
 
-![Code0 Security Review](docs/code03.png)
+![Code0 Security Review](docs/Code03.png)
 
 ### Overall Code0 Experience
 
