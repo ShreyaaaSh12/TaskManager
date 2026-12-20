@@ -224,8 +224,9 @@ Code0 helped with code navigation, tracing frontend/backend flows, and identifyi
 - **How Code0 helped:** Traced the login component, RTK Query authentication mutation, Redux authentication state, Express login controller, user model, JWT utility, and authentication middleware.
 - **Manual verification:** Inspected the referenced files and compared the described flow with the local application. Successful login and dashboard navigation were observed.
 - **Outcome:** Improved understanding of how authentication works across the frontend and backend.
-- **Evidence:** `docs/code01.png`
-`docs/code01.1.png`
+- **Evidence:**
+![Code0 Architecture Review](docs/code01.png)
+![Code0 Login Flow](docs/code01.1.png)
 
 ### Task 2 — Reviewing Frontend and Backend API Consistency
 
@@ -233,8 +234,9 @@ Code0 helped with code navigation, tracing frontend/backend flows, and identifyi
 - **Manual verification:** Cross-checked the endpoint definitions and backend route declarations in the source code.
 - **Outcome:** Helped identify important API integration points to verify while retaining the existing Redux Toolkit and RTK Query architecture.
 - **Limitation:** A static code review does not prove that every endpoint works for every role or edge case.
-- **Evidence:** `docs/code02.png`
-`docs/code02.1.png`
+- **Evidence:** 
+![Code0 API Review](docs/code02.png)
+![Code0 API Review Details](docs/code02.1.png)
 
 ### Task 3 — Debugging the Board View Add Task Interaction
 
@@ -242,7 +244,8 @@ Code0 helped with code navigation, tracing frontend/backend flows, and identifyi
 - **Manual verification:** Inspected the component props and the parent-owned modal state.
 - **Outcome:** Code0 suggested accepting an `onClick` prop in `TaskTitle` and passing a callback from `Tasks.jsx` to open the modal.
 - **Limitation:** The suggested fix must be tested in the running application after it is applied. The button should not be considered fixed until the modal opens and task submission works.
-- **Evidence:** (docs/code03.png)
+- **Evidence:**
+![Code0 Add Task Analysis](docs/code03.png)
 
 ### Overall Code0 Experience
 
