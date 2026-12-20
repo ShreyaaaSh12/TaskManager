@@ -1,182 +1,269 @@
-TaskManager — Team Task Management Application
-A full-stack task management application built with the MERN stack. TaskManager provides a single workspace to organize work, track progress, and review task activity through a dashboard and dedicated task views.
+# TaskManager — Task Management Application
 
-Repository: https://github.com/ShreyaaaSh12/TaskManager
+A full-stack task management application built using the MERN stack. TaskManager provides a workspace to organize tasks, track progress, and review task activity through a dashboard and dedicated task views.
 
-1. Problem Statement
-When work is spread across informal notes and disconnected task lists, it becomes difficult to see what needs attention, what is in progress, and what has been completed. TaskManager brings task information into one application, with status-based organization and a dashboard for a quick overview.
-2. Features and User Workflows
-Authentication and profiles
+**Repository:** https://github.com/ShreyaaaSh12/TaskManager  
+
+## 1. Problem Statement
+
+When work is spread across informal notes and disconnected task lists, it becomes difficult to track priorities, ongoing work, and completed tasks.
+
+TaskManager brings task information into one application with status-based organization, task details, and a dashboard for a quick overview.
+
+## 2. Features
+
+### Authentication and Profiles
 - User registration and login.
-- Cookie-based authentication flow with protected application routes.
+- Cookie-based authentication.
+- Protected application routes.
 - Profile information and change-password interfaces.
-- Role-aware UI for administrator actions.
-Task management
-- Dashboard overview of task counts and task information.
-- Board View, organized into To Do, In Progress, and Completed columns.
-- List View for a tabular view of tasks.
-- Task priority levels and task details.
+- Role-aware administrator actions.
+
+### Task Management
+- Dashboard with task summaries.
+- Board View with To Do, In Progress, and Completed columns.
+- List View for a tabular overview.
+- Task priorities and details.
 - Task activity history and subtasks.
 - Team/user references on tasks.
-- Dedicated views for task statuses and trashed tasks.
-Dashboard and interface
-- Summary cards and a chart showing task distribution.
-- Sidebar navigation between the main task views.
+- Dedicated status and trashed-task views.
+
+### Dashboard and Interface
+- Summary cards and task distribution chart.
+- Sidebar navigation.
 - Responsive React interface.
-Workflow: A user signs in, reviews the dashboard, opens Board View or List View, and works with task records. Task status and priority provide a quick way to understand the current state of work.
-3. Technology Stack
-Layer	Technologies
-Frontend	React, Vite, JavaScript, Tailwind CSS
-State management	Redux Toolkit
-API/data fetching	RTK Query
-Charts	Recharts
-Backend	Node.js, Express.js
-Database	MongoDB, Mongoose, MongoDB Atlas
-Authentication	JWT stored in an HTTP-only cookie; bcrypt password hashing
-AI development assistant	Code0 VS Code extension (frigga.code0)
-4. Architecture and Folder Structure
-The application follows a client-server architecture. The React frontend communicates with the Express REST API. The backend applies authentication/authorization middleware, runs controller logic, and reads or writes MongoDB documents through Mongoose models.
+
+### Typical Workflow
+1. Sign in to the application.
+2. Review the dashboard.
+3. Open Board View or List View.
+4. View and manage task information.
+5. Track work using task status and priority.
+
+## 3. Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Styling | Tailwind CSS |
+| State Management | Redux Toolkit |
+| API Handling | RTK Query |
+| Charts | Recharts |
+| Backend | Node.js, Express.js |
+| Database | MongoDB, Mongoose, MongoDB Atlas |
+| Authentication | JWT, HTTP-only cookies, bcrypt |
+| AI Development Assistant | Code0 VS Code Extension (`frigga.code0`) |
+
+## 4. Architecture
+
+TaskManager follows a client-server architecture.
+
+- The React frontend handles the user interface.
+- Redux Toolkit manages application state.
+- RTK Query handles API communication.
+- Express.js provides REST API endpoints.
+- Authentication and authorization middleware protect backend routes.
+- Controllers process requests and interact with MongoDB through Mongoose models.
+
+### Folder Structure
+
+\`\`\`text
 TaskManager/
 ├── backend/
-│   ├── config/             # Database/configuration
-│   ├── controllers/        # Request handling and business logic
-│   ├── middleware/         # Authentication and authorization
-│   ├── models/             # Mongoose schemas (User, Task, etc.)
-│   ├── routes/             # Express API routes
-│   ├── utils/              # Shared backend utilities
-│   ├── index.js            # Backend entry point
-│   └── .env                # Local secrets (not committed)
+│   ├── config/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── models/
+│   ├── routes/
+│   ├── utils/
+│   ├── index.js
+│   └── package.json
 │
 ├── frontend/
 │   └── TaskManager/
 │       ├── public/
 │       ├── src/
-│       │   ├── components/ # Reusable UI and task components
-│       │   ├── pages/      # Application pages/views
-│       │   └── redux/      # Redux store, slices and RTK Query APIs
-│       ├── .env            # Frontend environment variables
+│       │   ├── components/
+│       │   ├── pages/
+│       │   └── redux/
 │       └── package.json
 │
+├── docs/
+│   └── screenshots/
+│
 └── README.md
-The folder names above describe the intended local project layout. Keep this structure in sync with the folders actually committed to the public repository.
-Request and data flow
-1. A user interacts with a React page or component.
+\`\`\`
+
+### Request Flow
+
+1. A user interacts with a React component.
 2. The component calls an RTK Query endpoint or dispatches a Redux action.
-3. RTK Query sends the HTTP request to the Express API and includes credentials for cookie-based authentication.
-4. Express routes pass the request through the relevant middleware and controller.
-5. Controllers validate/process the request and use Mongoose models to access MongoDB.
-6. The API response is returned to the frontend, where RTK Query/Redux updates the application state and UI.
-Authentication flow
-1. The login form submits credentials through the frontend authentication API.
-2. The backend looks up the user and compares the submitted password with the stored password hash.
-3. On successful authentication, the backend creates a JWT and sets it in an HTTP-only cookie.
-4. The frontend stores the returned user information in its authentication state.
-5. Subsequent API requests include credentials; protected backend middleware verifies the token before allowing access.
-5. Installation and Setup
-Prerequisites
+3. RTK Query sends an HTTP request to the Express API.
+4. Express routes pass requests through the relevant middleware and controllers.
+5. Controllers use Mongoose models to access MongoDB.
+6. The API response updates the frontend through RTK Query and Redux.
+
+## 5. Installation and Setup
+
+### Prerequisites
 - Node.js and npm
-- MongoDB Atlas account or a local MongoDB instance
+- MongoDB Atlas account or local MongoDB
 - Git
-Clone the repository
+
+### Clone the Repository
+
+\`\`\`bash
 git clone https://github.com/ShreyaaaSh12/TaskManager.git
 cd TaskManager
-Backend setup
+\`\`\`
+
+### Backend Setup
+
+\`\`\`bash
 cd backend
 npm install
-Create backend/.env locally. Use the variable names expected by the backend configuration; the typical setup for this project is:
+\`\`\`
+
+Create a `.env` file inside the `backend` folder:
+
+\`\`\`env
 PORT=8800
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_long_random_secret
 NODE_ENV=development
-Do not commit .env or paste real credentials into the README. Ensure the MongoDB Atlas network access rules allow your development machine to connect.
+\`\`\`
 
 Start the backend:
+
+\`\`\`bash
 npm run dev
-The backend is configured to listen on port 8800 in the local development setup.
-Frontend setup
+\`\`\`
+
+### Frontend Setup
+
 Open a second terminal:
+
+\`\`\`bash
 cd frontend/TaskManager
 npm install
-Create frontend/TaskManager/.env:
+\`\`\`
+
+Create a `.env` file inside `frontend/TaskManager`:
+
+\`\`\`env
 VITE_APP_BASE_URL=http://localhost:8800
+\`\`\`
+
 Start the frontend:
+
+\`\`\`bash
 npm run dev
-Vite prints the local frontend URL in the terminal (commonly http://localhost:5173). Open that URL in your browser.
-6. How to Run Locally
-1. Start MongoDB Atlas/local MongoDB and confirm the backend environment variables are configured.
-2. Start the backend from the backend directory using npm run dev.
-3. Start the frontend from frontend/TaskManager using npm run dev.
-4. Open the Vite URL shown in the terminal.
+\`\`\`
+
+Open the local URL displayed by Vite in your browser.
+
+**Important:** Never commit `.env` files or expose database credentials and secret keys.
+
+## 6. Running the Application
+
+1. Configure MongoDB and the backend environment variables.
+2. Start the backend from the `backend` directory.
+3. Start the frontend from `frontend/TaskManager`.
+4. Open the Vite URL in your browser.
 5. Register a user or sign in with an existing account.
-The backend and frontend must both be running for authenticated, database-backed workflows to work.
-7. Screenshots
-The screenshots below were captured from the local application during development. Add the image files to docs/screenshots/ in the repository using the filenames shown here.
-Sign in
 
-Dashboard and task summary
+Both frontend and backend must be running for database-backed workflows to work.
 
-List View
+## 7. Screenshots
 
-Board View
+### Login
+![Login Screen](docs/login.png)
 
-Task details and activity
+### Dashboard
+![Dashboard](docs/screenshots/dashboard.png)
 
-Profile and password interfaces
+### List View
+![List View](docs/screenshots/list-view.png)
 
-8. AI Development Experience — Code0
-The required Code0 VS Code extension (frigga.code0) was used as a development assistant. It was used to inspect existing code, trace frontend/backend flows, identify likely defects, and review security/input-validation risks. Code0 was treated as a reviewer, not as an authority: its suggestions were checked against the project files and application behavior before being considered.
-Code0 tasks, manual verification, and outcomes
-Task 1 — Map the MERN architecture and login flow
-- How Code0 helped: Traced the React login component, RTK Query authentication mutation, Redux authentication state, Express login controller, user model/password comparison, JWT utility, cookie creation, and authentication middleware. It identified the key files involved and summarized the request sequence.
-- What I manually verified: Checked the referenced frontend and backend files and compared the described request flow with the local application. A successful login and navigation to the dashboard were observed during local testing.
-- Outcome: Produced an understandable end-to-end map of the login flow and clarified the responsibilities of Redux, RTK Query, Express middleware/controllers, and MongoDB.
-- Evidence: docs/screenshots/code0-login-flow.png
-- Limitation: The Code0 response was a code-reading explanation; it was not a formal security audit or automated authentication test.
-Task 2 — Debug the Board View “+” / Add Task interaction
-- How Code0 helped: Traced the TaskTitle component to its parent Tasks.jsx and the AddTask modal. It identified a lowercase onclick reference where the component should use a defined callback, and found that the parent was not passing an onClick callback to TaskTitle.
-- What I manually verified: Inspected the component props and the parent-owned open/setOpen state, and checked that AddTask receives those state props. The investigation showed that opening the modal is a frontend state/prop issue; the create-task API is only involved after form submission.
-- Outcome: Code0 proposed a minimal correction: accept an onClick prop in TaskTitle, use onClick consistently, and pass a callback from Tasks.jsx that updates the modal state.
-- Evidence: docs/screenshots/code0-add-task-analysis.png and docs/screenshots/code0-add-task-recommendation.png
-- Limitation / status: The proposed change must be tested in the running app after it is applied. Do not treat the button as fixed until the modal opens and a task can be submitted successfully. The plus action should also respect the same role restrictions as the administrator-only Create Task action.
-Task 3 — Review security and input-validation risks
-- How Code0 helped: Reviewed authentication/registration, task creation, profile/password operations, and route access. It flagged potential risks including public registration accepting administrator-related fields, weak password-policy enforcement, missing server-side validation in task creation, and authorization boundaries that need closer review.
-- What I manually verified: Located the reported controller and route sections in the project and checked whether the concerns related to actual request-handling code. The findings were treated as items for manual review rather than assumed to be confirmed vulnerabilities.
-- Outcome: Created a prioritized security checklist, with restricting administrator creation and adding server-side validation as high-priority work before public deployment.
-- Evidence: docs/screenshots/code0-security-review.png
-- Limitation / status: These findings are not represented as fixed. Re-test the relevant routes and authorization rules after implementing changes. Code0's review is not a substitute for penetration testing or a full security audit.
-Task 4 — Review frontend/backend API consistency
-- How Code0 helped: Compared frontend RTK Query endpoint definitions with backend Express route/controller behavior to look for mismatched paths, HTTP methods, request payloads, response expectations, and credential handling.
-- What I manually verified: Cross-checked the endpoint definitions and route declarations in the source code and used the local application flows as a sanity check.
-- Outcome: Helped create a focused list of API integration points to verify without replacing the existing Redux Toolkit/RTK Query architecture.
-- Limitation: A static comparison cannot prove every endpoint works for every role or edge case. Each important endpoint still needs request-level testing.
-Overall Code0 usage
-Code0 accelerated code navigation and helped turn unfamiliar cross-layer behavior into concrete files and checks. I retained responsibility for reviewing the suggestions, understanding the relevant code, and deciding which changes to apply. The main limitation is that AI-generated analysis can be incomplete or mistaken; runtime tests and source inspection remain necessary.
-9. Testing and Verification
-Manually observed during local development
-- Backend connected to the configured MongoDB database and started on port 8800 during a local run.
-- Frontend loaded in the browser and the login screen was displayed.
+### Board View
+![Board View](docs/screenshots/board-view.png)
+
+### Task Details
+![Task Details](docs/screenshots/task-details.png)
+
+### Profile
+![Profile](docs/screenshots/profile.png)
+
+## 8. AI Development Experience — Code0
+
+The required Code0 VS Code extension (`frigga.code0`) was used as a development assistant.
+
+Code0 helped with code navigation, tracing frontend/backend flows, and identifying areas that needed debugging. Its suggestions were reviewed against the source code rather than accepted blindly.
+
+### Task 1 — Understanding the MERN Architecture and Login Flow
+
+- **How Code0 helped:** Traced the login component, RTK Query authentication mutation, Redux authentication state, Express login controller, user model, JWT utility, and authentication middleware.
+- **Manual verification:** Inspected the referenced files and compared the described flow with the local application. Successful login and dashboard navigation were observed.
+- **Outcome:** Improved understanding of how authentication works across the frontend and backend.
+- **Evidence:** `docs/screenshots/code0-login-flow.png`
+
+### Task 2 — Reviewing Frontend and Backend API Consistency
+
+- **How Code0 helped:** Compared frontend RTK Query endpoint definitions with backend Express routes, including paths, HTTP methods, request payloads, response expectations, and credential handling.
+- **Manual verification:** Cross-checked the endpoint definitions and backend route declarations in the source code.
+- **Outcome:** Helped identify important API integration points to verify while retaining the existing Redux Toolkit and RTK Query architecture.
+- **Limitation:** A static code review does not prove that every endpoint works for every role or edge case.
+- **Evidence:** `docs/screenshots/code0-api-review.png`
+
+### Task 3 — Debugging the Board View Add Task Interaction
+
+- **How Code0 helped:** Traced the `TaskTitle` component, its parent `Tasks.jsx`, and the `AddTask` modal. It identified an incorrect lowercase `onclick` reference and a missing callback passed from the parent.
+- **Manual verification:** Inspected the component props and the parent-owned modal state.
+- **Outcome:** Code0 suggested accepting an `onClick` prop in `TaskTitle` and passing a callback from `Tasks.jsx` to open the modal.
+- **Limitation:** The suggested fix must be tested in the running application after it is applied. The button should not be considered fixed until the modal opens and task submission works.
+- **Evidence:** `docs/screenshots/code0-add-task-review.png`
+
+### Overall Code0 Experience
+
+Code0 helped accelerate code navigation and made it easier to understand unfamiliar parts of the project. I reviewed its suggestions and retained responsibility for understanding the code and deciding which changes to apply.
+
+AI-generated suggestions can be incomplete or incorrect, so source-code inspection and runtime testing remain important.
+
+## 9. Testing and Verification
+
+### Manually Observed During Local Development
+
+- Backend connected to the configured MongoDB database and started on port `8800`.
+- Frontend loaded in the browser.
 - Successful login and dashboard navigation were observed.
-- Dashboard summary/chart displayed task counts for the task records present in the development database.
-- Board View and List View rendered task records.
+- Dashboard summary and chart displayed task information.
+- Board View and List View rendered.
 - Status-specific task views and task details/activity screens were opened.
 - Profile and change-password interfaces were displayed.
-Still requiring explicit verification
-- Complete create, edit, delete, trash/restore, and task reassignment workflows end-to-end.
-- Add Task modal opening from every relevant entry point and successful form submission.
-- Server-side validation for invalid/missing task fields and malformed IDs.
-- Role-based access checks using both administrator and regular-user accounts.
+
+### Still Requiring Explicit Verification
+
+- Complete create, edit, delete, trash, and restore workflows.
+- Add Task modal opening and successful form submission.
+- Server-side validation for invalid task inputs.
+- Role-based access using administrator and regular-user accounts.
 - Notification and settings interactions.
-- Password-change success/failure cases and session behavior.
-- Automated test coverage and production deployment behavior.
-No automated test-suite pass rate is claimed in this README. Add test commands and results here only after running them against the current committed code.
-10. Known Limitations and Next Steps
-- Complete and verify all task CRUD and role-based workflows.
-- Enforce administrator creation through a protected setup/invitation mechanism rather than trusting public registration input.
-- Add/confirm server-side validation for all mutating API endpoints.
-- Review password policy, login rate limiting, cookie settings, and authorization checks before deployment.
-- Verify notification/settings actions and add automated tests for critical API paths.
-- Deploy the frontend and backend and document the live URL when available.
-11. Author
-Shreya Shende
-Computer Engineering Student
-GitHub: ShreyaaaSh12
+- Password-change success and failure cases.
+- Automated tests and production deployment.
+
+No automated test-suite pass rate is claimed.
+
+## 10. Known Limitations and Future Improvements
+
+- Complete and verify all task management workflows.
+- Strengthen server-side validation.
+- Review role-based authorization and administrator account creation.
+- Verify notification and settings functionality.
+- Add automated tests for important API workflows.
+- Deploy the application and add a live demo link.
+
+## 11. Author
+
+**Shreya Shende**  
+Computer Engineering Student  
+GitHub: https://github.com/ShreyaaaSh12
