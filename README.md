@@ -242,7 +242,7 @@ Code0 helped with code navigation, tracing frontend/backend flows, and identifyi
 - **Manual verification:** Inspected the component props and the parent-owned modal state.
 - **Outcome:** Code0 suggested accepting an `onClick` prop in `TaskTitle` and passing a callback from `Tasks.jsx` to open the modal.
 - **Limitation:** The suggested fix must be tested in the running application after it is applied. The button should not be considered fixed until the modal opens and task submission works.
-- **Evidence:** `docs/code03.png`
+- **Evidence:** (docs/code03.png)
 
 ### Overall Code0 Experience
 
