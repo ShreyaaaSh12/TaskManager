@@ -20,7 +20,7 @@ import Button from "../Button";
 import Loading from "../Loading";
 import ModalWrapper from "../ModalWrapper";
 import SelectList from "../SelectList";
-import Textbox from "../Textbox";
+import Textbox from "./Textbox";
 import UserList from "./UsersSelect";
 
 const LISTS = ["TODO", "IN PROGRESS", "COMPLETED"];

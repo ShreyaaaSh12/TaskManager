@@ -13,7 +13,7 @@ import {
   Trash,
   Users,
   StatusPage,
-} from "./pages";
+} from "./components";
 import { setOpenSidebar } from "./redux/slices/authSlice";
 
 function Layout() {

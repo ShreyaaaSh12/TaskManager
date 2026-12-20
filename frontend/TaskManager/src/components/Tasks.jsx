@@ -3,10 +3,10 @@ import { FaList } from "react-icons/fa";
 import { IoMdAdd } from "react-icons/io";
 import { MdGridView } from "react-icons/md";
 import { useParams, useSearchParams } from "react-router-dom";
-import { Button, Loading, Table, Tabs, Title } from "./components";
-import { AddTask, BoardView, TaskTitle } from "./components/tasks";
-import { useGetAllTaskQuery } from "./redux/slices/api/taskApiSlice";
-import { TASK_TYPE } from "./utils";
+import { Button, Loading, Table, Tabs, Title } from ".";
+import { AddTask, BoardView, TaskTitle } from "./tasks";
+import { useGetAllTaskQuery } from "../redux/slices/api/taskApiSlice";
+import { TASK_TYPE } from "../utils";
 import { useSelector } from "react-redux";
 
 const TABS = [
