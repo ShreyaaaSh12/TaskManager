@@ -65,6 +65,7 @@ TaskManager follows a client-server architecture.
 - Authentication and authorization middleware protect backend routes.
 - Controllers process requests and interact with MongoDB through Mongoose models.
 
+
 ### Folder Structure
 
 ```text
@@ -84,13 +85,20 @@ TaskManager/
 │       ├── public/
 │       ├── src/
 │       │   ├── components/
-│       │   ├── pages/
 │       │   └── redux/
+│       │   └── utils/
+│       │   
 │       └── package.json
 │
 ├── docs/
 │   └── screenshots/
+│       ├── code01.png
+│       ├── code01.1.png
+│       ├── code02.png
+│       ├── code02.1.png
+│       └── code03.png
 │
+├── .gitignore
 └── README.md
 ```
 
