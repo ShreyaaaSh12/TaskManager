@@ -67,7 +67,7 @@ TaskManager follows a client-server architecture.
 
 ### Folder Structure
 
-\`\`\`text
+```text
 TaskManager/
 ├── backend/
 │   ├── config/
@@ -92,7 +92,6 @@ TaskManager/
 │   └── screenshots/
 │
 └── README.md
-\`\`\`
 
 ### Request Flow
 
@@ -180,19 +179,23 @@ Both frontend and backend must be running for database-backed workflows to work.
 ![Login Screen](docs/login.png)
 
 ### Dashboard
-![Dashboard](docs/screenshots/dashboard.png)
+![Dashboard](docs/dashboard.png)
+![Dashboard](docs/dashboard2.png)
 
 ### List View
-![List View](docs/screenshots/list-view.png)
+![List View](docs/ListView.png)
 
 ### Board View
-![Board View](docs/screenshots/board-view.png)
+![Board View](docs/BoardView.png)
 
 ### Task Details
-![Task Details](docs/screenshots/task-details.png)
+![Task Details](docs/TaskDetails1.png)
+![Task Details](docs/TaskDetails2.png)
+![Task Details](docs/TaskDetails3.png)
 
 ### Profile
-![Profile](docs/screenshots/profile.png)
+![Profile](docs/Profile1.png)
+![Profile](docs/Profile2.png)
 
 ## 8. AI Development Experience — Code0
 
