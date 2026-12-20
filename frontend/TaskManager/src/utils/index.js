@@ -26,9 +26,11 @@ export function dateFormatter(dateString) {
 }
 
 export function getInitials(fullName) {
-  const names = fullName.split(" ");
+  if (!fullName || typeof fullName !== "string") return "";
 
-  const initials = names.slice(0, 2).map((name) => name[0].toUpperCase());
+  const names = fullName.trim().split(/\s+/);
+
+  const initials = names.slice(0, 2).map((name) => name[0]?.toUpperCase() || "");
 
   const initialsStr = initials.join("");
 
@@ -68,7 +70,7 @@ export const BGS = [
 ];
 
 export const getCompletedSubTasks = (items) => {
-  const totalCompleted = items?.filter((item) => item?.isCompleted).length;
+  const totalCompleted = items?.filter((item) => item?.isCompleted).length || 0;
 
   return totalCompleted;
 };
@@ -79,7 +81,7 @@ export function countTasksByStage(tasks) {
   let completedCount = 0;
 
   tasks?.forEach((task) => {
-    switch (task.stage.toLowerCase()) {
+    switch (task?.stage?.toLowerCase()) {
       case "in progress":
         inProgressCount++;
         break;

@@ -9,7 +9,7 @@ import {
   Loading,
   Title,
   UserAction,
-} from "../components";
+} from "./index";
 import {
   useDeleteUserMutation,
   useGetTeamListsQuery,
@@ -20,9 +20,9 @@ import { useSearchParams } from "react-router-dom";
 
 const Users = () => {
   const [searchParams] = useSearchParams();
-  const [searchTerm] = useState(searchParams.get("search") || "");
+  const searchTerm = searchParams.get("search") || "";
 
-  const { data, isLoading, refetch } = useGetTeamListsQuery({
+  const { data, isLoading, error, refetch } = useGetTeamListsQuery({
     search: searchTerm,
   });
   const [deleteUser] = useDeleteUserMutation();
@@ -50,15 +50,15 @@ const Users = () => {
 
   const deleteHandler = async () => {
     try {
-      const res = await deleteUser(selected);
+      const res = await deleteUser(selected).unwrap();
 
       refetch();
-      toast.success(res?.data?.message);
+      toast.success(res?.message);
       setSelected(null);
       setTimeout(() => {
         setOpenDialog(false);
       }, 500);
-    } catch (error) {
+    } catch (err) {
       console.log(err);
       toast.error(err?.data?.message || err.error);
     }
@@ -69,15 +69,15 @@ const Users = () => {
       const res = await userAction({
         isActive: !selected?.isActive,
         id: selected?._id,
-      });
+      }).unwrap();
 
       refetch();
-      toast.success(res?.data?.message);
+      toast.success(res?.message);
       setSelected(null);
       setTimeout(() => {
         setOpenAction(false);
       }, 500);
-    } catch (error) {
+    } catch (err) {
       console.log(err);
       toast.error(err?.data?.message || err.error);
     }
@@ -146,6 +146,10 @@ const Users = () => {
   return isLoading ? (
     <div className='py-10'>
       <Loading />
+    </div>
+  ) : error ? (
+    <div className='py-10 text-center text-red-600'>
+      {error?.data?.message || "Failed to load team members."}
     </div>
   ) : (
     <>

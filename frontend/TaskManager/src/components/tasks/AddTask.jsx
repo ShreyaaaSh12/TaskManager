@@ -20,15 +20,13 @@ import Button from "../Button";
 import Loading from "../Loading";
 import ModalWrapper from "../ModalWrapper";
 import SelectList from "../SelectList";
-import Textbox from "./Textbox";
+import Textbox from "../Textbox";
 import UserList from "./UsersSelect";
 
 const LISTS = ["TODO", "IN PROGRESS", "COMPLETED"];
 const PRIORIRY = ["HIGH", "MEDIUM", "NORMAL", "LOW"];
 
-const uploadedFileURLs = [];
-
-const uploadFile = async (file) => {
+const uploadFile = async (file, uploadedFileURLs) => {
   const storage = getStorage(app);
 
   const name = new Date().getTime() + file.name;
@@ -67,8 +65,8 @@ const AddTask = ({ open, setOpen, task }) => {
     stage: "",
     priority: "",
     assets: [],
-    description: "",
-    links: "",
+    description: task?.description || "",
+    links: Array.isArray(task?.links) ? task.links.join(",") : task?.links || "",
   };
   const {
     register,
@@ -89,12 +87,14 @@ const AddTask = ({ open, setOpen, task }) => {
   const URLS = task?.assets ? [...task.assets] : [];
 
   const handleOnSubmit = async (data) => {
+    const uploadedFileURLs = [];
     for (const file of assets) {
       setUploading(true);
       try {
-        await uploadFile(file);
+        await uploadFile(file, uploadedFileURLs);
       } catch (error) {
         console.error("Error uploading file:", error.message);
+        toast.error("Failed to upload asset: " + error.message);
         return;
       } finally {
         setUploading(false);
@@ -102,14 +102,16 @@ const AddTask = ({ open, setOpen, task }) => {
     }
 
     try {
+      const teamIds = team?.map((member) =>
+        typeof member === "object" && member !== null ? member._id : member
+      );
       const newData = {
         ...data,
         assets: [...URLS, ...uploadedFileURLs],
-        team,
+        team: teamIds,
         stage,
         priority,
       };
-      console.log(data, newData);
       const res = task?._id
         ? await updateTask({ ...newData, _id: task._id }).unwrap()
         : await createTask(newData).unwrap();

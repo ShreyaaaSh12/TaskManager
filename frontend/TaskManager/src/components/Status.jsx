@@ -1,15 +1,24 @@
 import React from "react";
 import { useGetUserTaskStatusQuery } from "../redux/slices/api/userApiSlice";
 import { countTasksByStage, getInitials } from "../utils";
-import { Loading, Title } from "../components";
+import { Loading, Title } from "./index";
 
 const StatusPage = () => {
-  const { data, isLoading } = useGetUserTaskStatusQuery();
+  const { data, isLoading, error } = useGetUserTaskStatusQuery();
 
   if (isLoading)
-    <div className='py-10'>
-      <Loading />
-    </div>;
+    return (
+      <div className='py-10'>
+        <Loading />
+      </div>
+    );
+
+  if (error)
+    return (
+      <div className='py-10 text-center text-red-600'>
+        {error?.data?.message || "Failed to load user task status."}
+      </div>
+    );
 
   const TableHeader = () => (
     <thead className='border-b border-gray-300 dark:border-gray-600'>

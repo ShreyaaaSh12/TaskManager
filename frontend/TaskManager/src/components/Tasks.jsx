@@ -4,7 +4,7 @@ import { IoMdAdd } from "react-icons/io";
 import { MdGridView } from "react-icons/md";
 import { useParams, useSearchParams } from "react-router-dom";
 import { Button, Loading, Table, Tabs, Title } from ".";
-import { AddTask, BoardView, TaskTitle } from "./tasks";
+import { AddTask, BoardView, TaskTitle } from "./tasks/index";
 import { useGetAllTaskQuery } from "../redux/slices/api/taskApiSlice";
 import { TASK_TYPE } from "../utils";
 import { useSelector } from "react-redux";
@@ -18,14 +18,14 @@ const Tasks = () => {
   const params = useParams();
   const { user } = useSelector((state) => state.auth);
   const [searchParams] = useSearchParams();
-  const [searchTerm] = useState(searchParams.get("search") || "");
+  const searchTerm = searchParams.get("search") || "";
 
   const [selected, setSelected] = useState(0);
   const [open, setOpen] = useState(false);
 
   const status = params?.status || "";
 
-  const { data, isLoading, refetch } = useGetAllTaskQuery({
+  const { data, isLoading, error, refetch } = useGetAllTaskQuery({
     strQuery: status,
     isTrashed: "",
     search: searchTerm,
@@ -39,6 +39,10 @@ const Tasks = () => {
   return isLoading ? (
     <div className='py-10'>
       <Loading />
+    </div>
+  ) : error ? (
+    <div className='py-10 text-center text-red-600'>
+      {error?.data?.message || "Failed to load tasks."}
     </div>
   ) : (
     <div className='w-full'>

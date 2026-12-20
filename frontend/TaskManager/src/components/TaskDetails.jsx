@@ -14,8 +14,8 @@ import {
 import { RxActivityLog } from "react-icons/rx";
 import { useParams } from "react-router-dom";
 import { toast } from "sonner";
-import { Button, Loading, Tabs } from "../components";
-import { TaskColor } from "./components/tasks";
+import { Button, Loading, Tabs } from "./index";
+import { TaskColor } from "./tasks/index";
 import {
   useChangeSubTaskStatusMutation,
   useGetSingleTaskQuery,
@@ -150,7 +150,7 @@ const Activities = ({ activity, id, refetch }) => {
         <div className='w-full space-y-0'>
           {activity?.map((item, index) => (
             <Card
-              key={item.id}
+              key={item?._id || index}
               item={item}
               isConnected={index < activity?.length - 1}
             />
@@ -204,7 +204,7 @@ const TaskDetail = () => {
     useChangeSubTaskStatusMutation();
 
   const [selected, setSelected] = useState(0);
-  const task = data?.task || [];
+  const task = data?.task || {};
 
   const handleSubmitAction = async (el) => {
     try {
@@ -226,12 +226,14 @@ const TaskDetail = () => {
   };
 
   if (isLoading)
-    <div className='py-10'>
-      <Loading />
-    </div>;
+    return (
+      <div className='py-10'>
+        <Loading />
+      </div>
+    );
 
   const percentageCompleted =
-    task?.subTasks?.length === 0
+    !task?.subTasks?.length
       ? 0
       : (getCompletedSubTasks(task?.subTasks) / task?.subTasks?.length) * 100;
 

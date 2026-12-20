@@ -10,7 +10,7 @@ import { useTrashTastMutation } from "../redux/slices/api/taskApiSlice.js";
 import { BGS, PRIOTITYSTYELS, TASK_TYPE, formatDate } from "../utils/index.js";
 
 import { Button, ConfirmatioDialog, UserInfo } from "./index";
-import { AddTask, TaskAssets, TaskColor } from "./tasks";
+import { AddTask, TaskAssets, TaskColor } from "./tasks/index";
 import { Link } from "react-router-dom";
 
 const ICONS = {
@@ -146,7 +146,7 @@ const Table = ({ tasks }) => {
           <table className='w-full '>
             <TableHeader />
             <tbody>
-              {tasks.map((task, index) => (
+              {tasks?.map((task, index) => (
                 <TableRow key={index} task={task} />
               ))}
             </tbody>

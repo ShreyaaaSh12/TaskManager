@@ -14,8 +14,8 @@ import {
   ConfirmatioDialog,
   Loading,
   Title,
-} from "../components";
-import { TaskColor } from "./components/tasks";
+} from "./index";
+import { TaskColor } from "./tasks/index";
 import {
   useDeleteRestoreTastMutation,
   useGetAllTaskQuery,
@@ -36,7 +36,7 @@ const Trash = () => {
   const [type, setType] = useState("delete");
   const [selected, setSelected] = useState("");
   const [searchParams] = useSearchParams();
-  const [searchTerm] = useState(searchParams.get("search") || "");
+  const searchTerm = searchParams.get("search") || "";
 
   const { data, isLoading, refetch } = useGetAllTaskQuery({
     strQuery: "",
