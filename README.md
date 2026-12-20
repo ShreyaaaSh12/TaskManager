@@ -221,39 +221,36 @@ Both frontend and backend must be running for database-backed workflows to work.
 ![Profile](docs/Profile1.png)
 ![Profile](docs/Profile2.png)
 
-## 8. AI Development Experience — Code0
 
-The required Code0 VS Code extension (`frigga.code0`) was used as a development assistant.
+## 8. Code0 AI-Assisted Development
 
-Code0 helped with code navigation, tracing frontend/backend flows, and identifying areas that needed debugging. Its suggestions were reviewed against the source code rather than accepted blindly.
+I used the Code0 VS Code extension as a development assistant for code analysis and debugging. I independently reviewed its suggestions and checked the relevant source files.
 
-### Task 1 — Understanding the MERN Architecture and Login Flow
+### Activity 1: Login and Architecture Review
 
-- **How Code0 helped:** Traced the login component, RTK Query authentication mutation, Redux authentication state, Express login controller, user model, JWT utility, and authentication middleware.
-- **Manual verification:** Inspected the referenced files and compared the described flow with the local application. Successful login and dashboard navigation were observed.
-- **Outcome:** Improved understanding of how authentication works across the frontend and backend.
-- **Evidence:**
-![Code0 Architecture Review](docs/Code01.png)
-![Code0 Login Flow](docs/Code01.1.png)
+Used Code0 to trace the login flow across the React login component, RTK Query API, Express route, controller, user model, JWT utility and authentication middleware.
 
-### Task 2 — Reviewing Frontend and Backend API Consistency
+I manually checked the actual route and endpoint definitions rather than relying only on the AI-generated explanation.
 
-- **How Code0 helped:** Compared frontend RTK Query endpoint definitions with backend Express routes, including paths, HTTP methods, request payloads, response expectations, and credential handling.
-- **Manual verification:** Cross-checked the endpoint definitions and backend route declarations in the source code.
-- **Outcome:** Helped identify important API integration points to verify while retaining the existing Redux Toolkit and RTK Query architecture.
-- **Limitation:** A static code review does not prove that every endpoint works for every role or edge case.
-- **Evidence:** 
-![Code0 API Review](docs/Code02.png)
-![Code0 API Review Details](docs/Code02.1.png)
+### Activity 2: Add Task Interaction Debugging
 
-### Task 3 — Debugging the Board View Add Task Interaction
+Used Code0 to investigate why the Add Task interaction was not opening the task creation form.
 
-- **How Code0 helped:** Traced the `TaskTitle` component, its parent `Tasks.jsx`, and the `AddTask` modal. It identified an incorrect lowercase `onclick` reference and a missing callback passed from the parent.
-- **Manual verification:** Inspected the component props and the parent-owned modal state.
-- **Outcome:** Code0 suggested accepting an `onClick` prop in `TaskTitle` and passing a callback from `Tasks.jsx` to open the modal.
-- **Limitation:** The suggested fix must be tested in the running application after it is applied. The button should not be considered fixed until the modal opens and task submission works.
-- **Evidence:**
-![Code0 Add Task Analysis](docs/Code03.png)
+It identified an incorrectly wired click handler in `TaskTitle.jsx` and the missing callback connection from the parent component.
+
+I reviewed the suggested changes and the admin-only visibility requirement.
+
+![Code0 Add Task Review](docs/code02.png)
+
+![Code0 Add Task Review - Continued](docs/code02.1.png)
+
+### Activity 3: Registration Security Review
+
+Used Code0 to review the user registration flow and identify the risk of accepting `isAdmin` directly from public registration requests.
+
+I independently inspected `registerUser` and updated it so the client cannot assign administrator privileges. The first registered user is assigned administrator privileges; subsequent registrations are regular users.
+
+![Code0 Security Review](docs/code03.png)
 
 ### Overall Code0 Experience
 

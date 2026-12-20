@@ -44,8 +44,10 @@ const loginUser = asyncHandler(async (req, res) => {
 });
 
 // POST - Register a new user
+
+// POST - Register a new user
 const registerUser = asyncHandler(async (req, res) => {
-  const { name, email, password, isAdmin, role, title } = req.body;
+  const { name, email, password, role, title } = req.body;
 
   if (!name || !email || !password || !role || !title) {
     return res.status(400).json({
@@ -62,27 +64,33 @@ const registerUser = asyncHandler(async (req, res) => {
       .json({ status: false, message: "Email address already exists" });
   }
 
+  // Only the first registered user becomes admin.
+  const isFirstUser = (await User.countDocuments()) === 0;
+
   const user = await User.create({
     name,
     email,
     password,
-    isAdmin,
+    isAdmin: isFirstUser,
     role,
     title,
   });
 
   if (user) {
-    isAdmin ? createJWT(res, user._id) : null;
+    if (isFirstUser) {
+      createJWT(res, user._id);
+    }
 
     user.password = undefined;
 
-    res.status(201).json(user);
-  } else {
-    return res
-      .status(400)
-      .json({ status: false, message: "Invalid user data" });
+    return res.status(201).json(user);
   }
+
+  return res
+    .status(400)
+    .json({ status: false, message: "Invalid user data" });
 });
+
 
 // POST -  Logout user / clear cookie
 const logoutUser = (req, res) => {
