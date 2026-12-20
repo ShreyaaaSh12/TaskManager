@@ -103,66 +103,81 @@ TaskManager/
 5. Controllers use Mongoose models to access MongoDB.
 6. The API response updates the frontend through RTK Query and Redux.
 
+
 ## 5. Installation and Setup
 
 ### Prerequisites
+
+Make sure you have the following installed:
+
 - Node.js and npm
-- MongoDB Atlas account or local MongoDB
+- MongoDB Atlas account or a local MongoDB instance
 - Git
 
 ### Clone the Repository
 
-\`\`\`bash
+```bash
 git clone https://github.com/ShreyaaaSh12/TaskManager.git
 cd TaskManager
-\`\`\`
+```
 
 ### Backend Setup
 
-\`\`\`bash
+Navigate to the backend directory and install dependencies:
+
+```bash
 cd backend
 npm install
-\`\`\`
+```
 
 Create a `.env` file inside the `backend` folder:
 
-\`\`\`env
+```env
 PORT=8800
 MONGODB_URI=your_mongodb_connection_string
 JWT_SECRET=your_long_random_secret
 NODE_ENV=development
-\`\`\`
+```
 
-Start the backend:
+Start the backend server:
 
-\`\`\`bash
+```bash
 npm run dev
-\`\`\`
+```
+
+The backend server will run on port `8800`.
 
 ### Frontend Setup
 
-Open a second terminal:
+Open a **second terminal** in VS Code and navigate to the frontend directory:
 
-\`\`\`bash
+```bash
 cd frontend/TaskManager
 npm install
-\`\`\`
+```
 
-Create a `.env` file inside `frontend/TaskManager`:
+Create a `.env` file inside the `frontend/TaskManager` folder:
 
-\`\`\`env
+```env
 VITE_APP_BASE_URL=http://localhost:8800
-\`\`\`
+```
 
-Start the frontend:
+Start the frontend development server:
 
-\`\`\`bash
+```bash
 npm run dev
-\`\`\`
+```
 
-Open the local URL displayed by Vite in your browser.
+Vite will display a local URL in the terminal (usually `http://localhost:5173`).
 
-**Important:** Never commit `.env` files or expose database credentials and secret keys.
+Open that URL in your browser to access TaskManager.
+
+### Important
+
+- Make sure MongoDB is running and the connection string is correctly configured.
+- Both the backend and frontend servers must be running.
+- Never commit `.env` files or expose database credentials and secret keys.
+
 
 ## 6. Running the Application
 
@@ -180,8 +195,8 @@ Both frontend and backend must be running for database-backed workflows to work.
 ![Login Screen](docs/login.png)
 
 ### Dashboard
-![Dashboard](docs/dashboard.png)
-![Dashboard](docs/dashboard2.png)
+![Dashboard](docs/Dashboard.png)
+![Dashboard](docs/Dashboard2.png)
 
 ### List View
 ![List View](docs/ListView.png)
