@@ -92,6 +92,7 @@ TaskManager/
 │   └── screenshots/
 │
 └── README.md
+```
 
 ### Request Flow
 
